@@ -1,111 +1,183 @@
 
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HOME EXAM CENTRE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#17243a}
-header{background:#123b70;color:white;padding:25px 16px;text-align:center}
-header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0}
-main{max-width:850px;margin:auto;padding:15px}
-.welcome{background:white;padding:20px;border-radius:14px;margin-bottom:15px}
-h2{font-size:19px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{background:white;padding:17px 12px;border-radius:12px;box-shadow:0 2px 8px #0001}
-.card h3{font-size:16px;margin:5px 0}
-.card p{font-size:13px;color:#64748b}
-button{background:#1769aa;color:white;border:0;padding:11px 15px;border-radius:8px;cursor:pointer}
-#exam{display:none;background:white;padding:18px;border-radius:12px;margin-top:15px}
-.option{display:block;padding:12px;border:1px solid #ddd;border-radius:8px;margin:9px 0}
-footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
-@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}}
+body{margin:0;font-family:Arial;background:#f1f5f9;color:#172033}
+header{background:#123b70;color:white;padding:18px;text-align:center}
+main{max-width:850px;margin:20px auto;padding:15px}
+.card{background:white;padding:18px;border-radius:12px;margin-bottom:15px;box-shadow:0 2px 8px #0001}
+button{border:0;padding:12px 17px;margin:5px;border-radius:7px;background:#1457a6;color:white;font-size:15px}
+button:disabled{opacity:.4}
+.option{display:block;background:#eef3f9;color:#172033;text-align:left;width:100%;margin:10px 0}
+.option.selected{background:#b9dcff;border:2px solid #1457a6}
+.palette button{width:42px;height:40px;padding:5px;background:#ddd;color:#111}
+.palette .answered{background:#43a66b;color:white}
+.palette .review{background:#e8a23a;color:white}
+#exam{display:none}
+#result{display:none}
+#timer{font-size:22px;color:#c62828;font-weight:bold}
 </style>
 </head>
 <body>
-
 <header>
 <h1>HOME EXAM CENTRE</h1>
-<p>Government Exam Preparation Platform</p>
-<p>Hindi | English</p>
+<p>Government Exam Preparation</p>
 </header>
 
 <main>
-<section class="welcome">
+<div class="card" id="home">
 <h2>Welcome Students!</h2>
-<p>SSC, Railway, UPSC, Banking aur anya government exams ki taiyari shuru karein.</p>
-<button onclick="startExam()">Start Practice Test</button>
-</section>
+<p>SSC | Railway | Banking | UPSC | Police | All Government Exams</p>
+<h3>Demo CBT Mock Test</h3>
+<p>Questions: 10 | Time: 10 Minutes</p>
+<button onclick="startExam()">Start Exam</button>
+</div>
 
-<section class="grid">
-<div class="card"><h3>📚 SSC Exams</h3><p>SSC CGL, CHSL, MTS</p></div>
-<div class="card"><h3>🚆 Railway</h3><p>RRB NTPC, Group D</p></div>
-<div class="card"><h3>🏦 Banking</h3><p>Bank exam practice</p></div>
-<div class="card"><h3>🎓 UPSC</h3><p>UPSC preparation</p></div>
-<div class="card"><h3>📝 Previous Papers</h3><p>Previous year paper section</p></div>
-<div class="card"><h3>⭐ Expected Papers</h3><p>Practice based on past patterns</p></div>
-<div class="card"><h3>📢 Vacancy Alerts</h3><p>Official vacancy updates section</p></div>
-<div class="card"><h3>👨‍💼 Admin Panel</h3><p>Admin tools coming soon</p></div>
-</section>
+<div id="exam">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<strong>CBT MOCK TEST</strong>
+<span id="timer">10:00</span>
+</div>
+<p id="progress"></p>
+</div>
 
-<section id="exam">
-<h2 id="question"></h2>
+<div class="card">
+<h3 id="question"></h3>
 <div id="options"></div>
-<p id="feedback"></p>
-<button onclick="nextQuestion()">Next Question</button>
-</section>
-</main>
+</div>
 
-<footer>
-HOME EXAM CENTRE © 2026
-</footer>
+<div class="card">
+<button onclick="previous()">Previous</button>
+<button onclick="next()">Next</button>
+<button onclick="markReview()">Mark for Review</button>
+<button onclick="clearAnswer()">Clear Answer</button>
+</div>
+
+<div class="card">
+<h3>Question Palette</h3>
+<div class="palette" id="palette"></div>
+<p>Green = Answered | Orange = Review</p>
+<button onclick="submitExam()">Submit Exam</button>
+</div>
+</div>
+
+<div class="card" id="result">
+<h2>Exam Result</h2>
+<h3 id="score"></h3>
+<p id="details"></p>
+<button onclick="location.reload()">Back to Home</button>
+</div>
+</main>
 
 <script>
 const questions=[
-{q:"भारत का संविधान कब लागू हुआ?",o:["15 August 1947","26 January 1950","2 October 1950","26 November 1949"],a:1},
-{q:"भारत की राजधानी क्या है?",o:["Mumbai","Kolkata","New Delhi","Chennai"],a:2},
-{q:"भारत का राष्ट्रीय पशु कौन है?",o:["Lion","Tiger","Elephant","Horse"],a:1},
-{q:"2 + 5 × 2 = ?",o:["14","12","10","9"],a:0},
-{q:"भारत का राष्ट्रीय गान किसने लिखा?",o:["Premchand","Rabindranath Tagore","Gandhi","Nehru"],a:1}
+{q:"भारत की राजधानी क्या है?",o:["मुंबई","नई दिल्ली","कोलकाता","चेन्नई"],a:1},
+{q:"भारत का राष्ट्रीय पशु कौन है?",o:["शेर","हाथी","बाघ","घोड़ा"],a:2},
+{q:"15 × 4 कितना होगा?",o:["45","50","60","65"],a:2},
+{q:"भारत का संविधान कब लागू हुआ?",o:["1947","1950","1952","1949"],a:1},
+{q:"सूर्य किस दिशा से निकलता है?",o:["पश्चिम","उत्तर","दक्षिण","पूर्व"],a:3},
+{q:"2, 4, 6, 8 के बाद कौन-सी संख्या आएगी?",o:["9","10","11","12"],a:1},
+{q:"भारत के प्रथम प्रधानमंत्री कौन थे?",o:["महात्मा गांधी","जवाहरलाल नेहरू","सरदार पटेल","राजेंद्र प्रसाद"],a:1},
+{q:"एक किलोमीटर में कितने मीटर होते हैं?",o:["100","500","1000","1500"],a:2},
+{q:"पानी का रासायनिक सूत्र क्या है?",o:["CO2","O2","H2O","NaCl"],a:2},
+{q:"भारत का राष्ट्रीय गान किसने लिखा?",o:["प्रेमचंद","रवींद्रनाथ टैगोर","बंकिम चंद्र","सुभाष चंद्र बोस"],a:1}
 ];
-let current=0,score=0,answered=false;
+
+let current=0;
+let answers={};
+let reviews={};
+let seconds=600;
+let timerInterval=null;
+let finished=false;
+
 function startExam(){
-current=0;score=0;
+document.getElementById("home").style.display="none";
 document.getElementById("exam").style.display="block";
 showQuestion();
-document.getElementById("exam").scrollIntoView({behavior:"smooth"});
+renderPalette();
+timerInterval=setInterval(()=>{
+seconds--;
+let m=Math.floor(seconds/60);
+let s=seconds%60;
+document.getElementById("timer").textContent=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(seconds<=0)submitExam();
+},1000);
 }
+
 function showQuestion(){
-answered=false;
-document.getElementById("feedback").textContent="";
-document.getElementById("question").textContent=
-"Question "+(current+1)+": "+questions[current].q;
-document.getElementById("options").innerHTML=
-questions[current].o.map((x,i)=>
-'<label class="option"><input type="radio" name="answer" value="'+i+'"> '+x+'</label>'
-).join("");
+let q=questions[current];
+document.getElementById("progress").textContent=
+"Question "+(current+1)+" of "+questions.length;
+document.getElementById("question").textContent=(current+1)+". "+q.q;
+let html="";
+q.o.forEach((option,i)=>{
+html+=`<button class="option ${answers[current]===i?'selected':''}"
+onclick="selectAnswer(${i})">${String.fromCharCode(65+i)}. ${option}</button>`;
+});
+document.getElementById("options").innerHTML=html;
+renderPalette();
 }
-function nextQuestion(){
-if(!answered){
-let selected=document.querySelector('input[name="answer"]:checked');
-if(!selected){
-document.getElementById("feedback").textContent="Please select an answer.";
-return;
+
+function selectAnswer(i){
+answers[current]=i;
+showQuestion();
 }
-if(Number(selected.value)===questions[current].a)score++;
-answered=true;
+
+function next(){
+if(current<questions.length-1){current++;showQuestion();}
 }
-if(current<questions.length-1){
-current++;showQuestion();
-}else{
-document.getElementById("question").textContent="Test Completed!";
-document.getElementById("options").innerHTML="";
-document.getElementById("feedback").textContent=
+
+function previous(){
+if(current>0){current--;showQuestion();}
+}
+
+function markReview(){
+reviews[current]=!reviews[current];
+renderPalette();
+}
+
+function clearAnswer(){
+delete answers[current];
+showQuestion();
+}
+
+function renderPalette(){
+let html="";
+questions.forEach((q,i)=>{
+let cls=reviews[i]?"review":(answers[i]!==undefined?"answered":"");
+html+=`<button class="${cls}" onclick="goTo(${i})">${i+1}</button>`;
+});
+document.getElementById("palette").innerHTML=html;
+}
+
+function goTo(i){
+current=i;
+showQuestion();
+}
+
+function submitExam(){
+if(finished)return;
+finished=true;
+clearInterval(timerInterval);
+let score=0;
+questions.forEach((q,i)=>{
+if(answers[i]===q.a)score++;
+});
+document.getElementById("exam").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("score").textContent=
 "Your Score: "+score+" / "+questions.length;
-}
+document.getElementById("details").textContent=
+"Correct: "+score+" | Incorrect: "+
+(Object.keys(answers).length-score)+" | Unanswered: "+
+(questions.length-Object.keys(answers).length);
 }
 </script>
 </body>
