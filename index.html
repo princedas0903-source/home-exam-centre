@@ -1,73 +1,112 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MCQ KING</title>
+<title>HOME EXAM CENTRE</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:linear-gradient(135deg,#4f46e5,#7c3aed,#db2777);min-height:100vh;padding:15px;color:#fff}
-.top{text-align:center;padding:15px 0}
-.top h1{font-size:36px}
-.top h1 span{color:#facc15}
-.top p{opacity:.85;margin-top:5px}
-.card{background:#fff;color:#222;border-radius:20px;padding:20px;max-width:520px;margin:0 auto;box-shadow:0 15px 35px rgba(0,0,0,.35)}
-.home-btn{width:100%;background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;border:none;padding:16px;border-radius:14px;font-size:18px;font-weight:bold;margin-bottom:12px}
-.home-btn small{display:block;font-weight:normal;font-size:13px;opacity:.9}
-#topbar{display:flex;justify-content:space-between;font-weight:bold;color:#4f46e5;margin-bottom:12px}
-#q{font-size:19px;font-weight:bold;margin-bottom:15px;line-height:1.4}
-.opt{width:100%;text-align:left;background:#f1f5f9;border:2px solid #e2e8f0;padding:13px;border-radius:12px;margin-bottom:10px;font-size:16px;cursor:pointer}
-.opt:active{transform:scale(.98)}
-.correct{background:#bbf7d0!important;border-color:#16a34a!important}
-.wrong{background:#fecaca!important;border-color:#dc2626!important}
-#next{width:100%;background:#4f46e5;color:#fff;border:none;padding:14px;border-radius:12px;font-size:17px;font-weight:bold;margin-top:5px}
-#result{text-align:center;display:none}
-#result h2{font-size:28px;margin:12px 0}
-#result p{font-size:16px;color:#555;margin-bottom:15px}
-.back{width:100%;background:#eee;border:none;padding:11px;border-radius:10px;margin-top:10px;font-weight:bold}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5fb;color:#17243a}
+header{background:#123b70;color:white;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0}
+main{max-width:850px;margin:auto;padding:15px}
+.welcome{background:white;padding:20px;border-radius:14px;margin-bottom:15px}
+h2{font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:17px 12px;border-radius:12px;box-shadow:0 2px 8px #0001}
+.card h3{font-size:16px;margin:5px 0}
+.card p{font-size:13px;color:#64748b}
+button{background:#1769aa;color:white;border:0;padding:11px 15px;border-radius:8px;cursor:pointer}
+#exam{display:none;background:white;padding:18px;border-radius:12px;margin-top:15px}
+.option{display:block;padding:12px;border:1px solid #ddd;border-radius:8px;margin:9px 0}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<div class="top"><h1>👑 MCQ <span>KING</span></h1><p>Quiz Khelo, King Bano!</p></div>
 
-<div class="card" id="homeCard">
-<h2 style="text-align:center;margin-bottom:15px">Category Chuno 👇</h2>
-<button class="home-btn" onclick="startQuiz('gk')">📚 General Knowledge<small>10 Questions</small></button>
-<button class="home-btn" onclick="startQuiz('bns')">⚖️ BNS - Kanoon<small>5 Questions</small></button>
-<button class="home-btn" onclick="startQuiz('math')">🧮 Maths<small>5 Questions</small></button>
-<p style="text-align:center;color:#888;font-size:13px;margin-top:5px">Made by MCQ KING</p>
-</div>
+<header>
+<h1>HOME EXAM CENTRE</h1>
+<p>Government Exam Preparation Platform</p>
+<p>Hindi | English</p>
+</header>
 
-<div class="card" id="quizCard" style="display:none">
-<div id="topbar"><span id="score">Score: 0</span><span id="timer">⏱️ 30s</span><span id="count"></span></div>
-<div id="q"></div>
-<div id="opts"></div>
-<button id="next" onclick="nextQ()">Next ➡️</button>
-<button class="back" onclick="goHome()">⬅️ Home</button>
-</div>
+<main>
+<section class="welcome">
+<h2>Welcome Students!</h2>
+<p>SSC, Railway, UPSC, Banking aur anya government exams ki taiyari shuru karein.</p>
+<button onclick="startExam()">Start Practice Test</button>
+</section>
 
-<div class="card" id="result">
-<h1 style="font-size:60px">👑</h1>
-<h2 id="final"></h2>
-<p id="msg"></p>
-<button id="next" onclick="goHome()">🏠 Home Jao</button>
-<button class="back" onclick="location.reload()">🔄 Phir Se Khelo</button>
-</div>
+<section class="grid">
+<div class="card"><h3>📚 SSC Exams</h3><p>SSC CGL, CHSL, MTS</p></div>
+<div class="card"><h3>🚆 Railway</h3><p>RRB NTPC, Group D</p></div>
+<div class="card"><h3>🏦 Banking</h3><p>Bank exam practice</p></div>
+<div class="card"><h3>🎓 UPSC</h3><p>UPSC preparation</p></div>
+<div class="card"><h3>📝 Previous Papers</h3><p>Previous year paper section</p></div>
+<div class="card"><h3>⭐ Expected Papers</h3><p>Practice based on past patterns</p></div>
+<div class="card"><h3>📢 Vacancy Alerts</h3><p>Official vacancy updates section</p></div>
+<div class="card"><h3>👨‍💼 Admin Panel</h3><p>Admin tools coming soon</p></div>
+</section>
+
+<section id="exam">
+<h2 id="question"></h2>
+<div id="options"></div>
+<p id="feedback"></p>
+<button onclick="nextQuestion()">Next Question</button>
+</section>
+</main>
+
+<footer>
+HOME EXAM CENTRE © 2026
+</footer>
 
 <script>
-const allQuiz = {
-gk:[
-{q:"Bharat ka Rashtriya Pashu kaun hai?",o:["Sher","Bengal Tiger","Hathi","Cheeta"],a:1},
-{q:"India ka Capital kya hai?",o:["Mumbai","Kolkata","New Delhi","Chennai"],a:2},
-{q:"Taj Mahal kahan hai?",o:["Delhi","Agra","Jaipur","Lucknow"],a:1},
-{q:"Bharat ka Rashtriya Pakshi kaun hai?",o:["Kabutar","Mor","Tota","Ullu"],a:1},
-{q:"Ganga nadi kahan se nikalti hai?",o:["Gangotri","Yamunotri","Badrinath","Kedarnath"],a:0},
-{q:"Bharat ka sabse bada rajya kaun sa hai?",o:["MP","UP","Rajasthan","Maharashtra"],a:2},
-{q:"Computer ka Pita kise kehte hai?",o:["Bill Gates","Charles Babbage","Newton","Einstein"],a:1},
-{q:"Hawa Mahal kahan hai?",o:["Delhi","Jaipur","Agra","Udaipur"],a:1},
-{q:"Bharat ka Rashtriya Khel kaun sa hai?",o:["Cricket","Hockey","Kabaddi","Football"],a:1},
-{q:"Sone ka desh kise kehte hai?",o:["India","America","China","Japan"],a:0}
-],
-bns:[
-{q:"BNS ka full form kya hai?",o:["Bharatiya Nyaya Sanhita","Bharatiya Niyam Sangh","Bharat Nyaya System","Bharatiya Nyaya Samiti"],a:0},
-{q:"BNS kab lagu hua?",o:["1 July 2024","15 Aug
+const questions=[
+{q:"भारत का संविधान कब लागू हुआ?",o:["15 August 1947","26 January 1950","2 October 1950","26 November 1949"],a:1},
+{q:"भारत की राजधानी क्या है?",o:["Mumbai","Kolkata","New Delhi","Chennai"],a:2},
+{q:"भारत का राष्ट्रीय पशु कौन है?",o:["Lion","Tiger","Elephant","Horse"],a:1},
+{q:"2 + 5 × 2 = ?",o:["14","12","10","9"],a:0},
+{q:"भारत का राष्ट्रीय गान किसने लिखा?",o:["Premchand","Rabindranath Tagore","Gandhi","Nehru"],a:1}
+];
+let current=0,score=0,answered=false;
+function startExam(){
+current=0;score=0;
+document.getElementById("exam").style.display="block";
+showQuestion();
+document.getElementById("exam").scrollIntoView({behavior:"smooth"});
+}
+function showQuestion(){
+answered=false;
+document.getElementById("feedback").textContent="";
+document.getElementById("question").textContent=
+"Question "+(current+1)+": "+questions[current].q;
+document.getElementById("options").innerHTML=
+questions[current].o.map((x,i)=>
+'<label class="option"><input type="radio" name="answer" value="'+i+'"> '+x+'</label>'
+).join("");
+}
+function nextQuestion(){
+if(!answered){
+let selected=document.querySelector('input[name="answer"]:checked');
+if(!selected){
+document.getElementById("feedback").textContent="Please select an answer.";
+return;
+}
+if(Number(selected.value)===questions[current].a)score++;
+answered=true;
+}
+if(current<questions.length-1){
+current++;showQuestion();
+}else{
+document.getElementById("question").textContent="Test Completed!";
+document.getElementById("options").innerHTML="";
+document.getElementById("feedback").textContent=
+"Your Score: "+score+" / "+questions.length;
+}
+}
+</script>
+</body>
+</html>
